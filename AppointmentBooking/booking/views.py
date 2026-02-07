@@ -1,14 +1,22 @@
-from django.shortcuts import render
-from .forms import AppointmentForm
+from rest_framework import viewsets
+from .models import Doctor, Patient, Appointment
+from .serializers import (
+    DoctorSerializer,
+    PatientSerializer,
+    AppointmentSerializer
+)
 
-def book_appointment(request):
-    submitted = False
-    if request.method == "POST":
-        form = AppointmentForm(request.POST)
-        if form.is_valid():
-            form.save()
-            submitted = True
-    else:
-        form = AppointmentForm()
-    
-    return render(request, 'booking/book_appt.html', {'form': form, 'submitted': submitted})
+
+class DoctorViewSet(viewsets.ModelViewSet):
+    queryset = Doctor.objects.all()
+    serializer_class = DoctorSerializer
+
+
+class PatientViewSet(viewsets.ModelViewSet):
+    queryset = Patient.objects.all()
+    serializer_class = PatientSerializer
+
+
+class AppointmentViewSet(viewsets.ModelViewSet):
+    queryset = Appointment.objects.all()
+    serializer_class = AppointmentSerializer
